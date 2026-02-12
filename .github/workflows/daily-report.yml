@@ -1,0 +1,20 @@
+name: Daily Business Report
+
+on:
+  schedule:
+    # Runs every day at 5:00 AM Nigerian time (WAT = UTC+1)
+    # 5 AM WAT = 4 AM UTC
+    - cron: '0 4 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  send-daily-report:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Send Daily Report
+        run: |
+          curl -X POST https://idvrnrvqvdzppvzbbtgj.supabase.co/functions/v1/daily-report \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"email": "${{ secrets.REPORT_EMAIL }}"}'
